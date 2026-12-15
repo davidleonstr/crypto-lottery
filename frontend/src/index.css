@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-white text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-normal; }
+  :focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
+}
