@@ -41,12 +41,12 @@ export default function Checkout() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-10">
-      <h1 className="text-3xl mb-6">Buy tickets</h1>
+    <div className="max-w-5xl mx-auto px-4 py-6 sm:py-10">
+      <h1 className="text-2xl sm:text-3xl mb-4 sm:mb-6">Buy tickets</h1>
       {halted && <div className="mb-6"><Alert kind="info">{halted}</Alert></div>}
-      <div className="grid md:grid-cols-3 gap-6 items-start">
-        <div className="md:col-span-2 space-y-6">
-          <Card className="p-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-start">
+        <div className="md:col-span-2 space-y-4 sm:space-y-6 min-w-0">
+          <Card className="p-4 sm:p-6">
             <h2 className="text-lg mb-4">1. Quantity</h2>
             <div className="flex flex-wrap gap-2 mb-4">
               {PRESETS.map((p) => (
@@ -56,11 +56,11 @@ export default function Checkout() {
             </div>
             <label className="block text-sm text-muted mb-1" htmlFor="qty">Number of tickets</label>
             <input id="qty" type="number" min="1" max={max} value={qty} onChange={(e) => setQty(e.target.value)}
-              className="w-48 h-11 px-3 border border-line focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
+              className="w-full sm:w-48 h-11 px-3 border border-line focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
             <p className="text-xs text-muted mt-1">Up to {max.toLocaleString()} per purchase.</p>
           </Card>
 
-          <Card className="p-6">
+          <Card className="p-4 sm:p-6">
             <h2 className="text-lg mb-4">2. Cryptocurrency</h2>
             {coins.length === 0 ? (
               <Alert kind="info">No payment methods are available right now.</Alert>
@@ -71,11 +71,11 @@ export default function Checkout() {
                   <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search coin, symbol or network"
                     className="w-full h-11 pl-9 pr-3 border border-line focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
                 </div>
-                <div className="border border-line divide-y divide-line max-h-96 overflow-y-auto">
+                <div className="border border-line divide-y divide-line max-h-80 sm:max-h-96 overflow-y-auto overflow-x-hidden">
                   {shown.map((c) => (
-                    <label key={c.id} className={`flex items-center gap-4 px-4 py-3 cursor-pointer hover:bg-surface ${method === c.id ? 'bg-primary-soft' : ''}`}>
-                      <input type="radio" name="coin" checked={method === c.id} onChange={() => setMethod(c.id)} className="accent-primary" />
-                      <span className="w-14 h-8 inline-flex items-center justify-center bg-surface border border-line text-xs font-medium">{c.symbol}</span>
+                    <label key={c.id} className={`flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-3 cursor-pointer hover:bg-surface ${method === c.id ? 'bg-primary-soft' : ''}`}>
+                      <input type="radio" name="coin" checked={method === c.id} onChange={() => setMethod(c.id)} className="accent-primary shrink-0" />
+                      <span className="w-14 h-8 shrink-0 inline-flex items-center justify-center bg-surface border border-line text-xs font-medium">{c.symbol}</span>
                       <span className="flex-1 min-w-0"><span className="block font-medium truncate">{c.name}</span><span className="block text-sm text-muted truncate">{c.network}</span></span>
                     </label>
                   ))}
@@ -86,12 +86,12 @@ export default function Checkout() {
           </Card>
         </div>
 
-        <Card className="p-6 shadow-card md:sticky md:top-24">
+        <Card className="p-4 sm:p-6 shadow-card md:sticky md:top-24 min-w-0">
           <h2 className="text-lg mb-4">Summary</h2>
           <dl className="text-sm space-y-2 mb-4">
             <div className="flex justify-between"><dt className="text-muted">Tickets</dt><dd>{valid ? n.toLocaleString() : '—'}</dd></div>
             <div className="flex justify-between"><dt className="text-muted">Price each</dt><dd>{item ? usd(item.unit_price_usd) : '—'}</dd></div>
-            <div className="flex justify-between"><dt className="text-muted">Pay with</dt><dd>{chosen ? `${chosen.symbol} · ${chosen.network}` : '—'}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted shrink-0">Pay with</dt><dd className="text-right break-words min-w-0">{chosen ? `${chosen.symbol} · ${chosen.network}` : '—'}</dd></div>
             <div className="flex justify-between border-t border-line pt-3 text-base"><dt>Total</dt><dd className="font-medium">{valid ? usd(total) : '—'}</dd></div>
           </dl>
           <div className="mb-4"><Alert>{error}</Alert></div>

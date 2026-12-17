@@ -24,10 +24,10 @@ export default function Notify() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl">Send notification</h1>
-      <Card className="p-6">
+      <Card className="p-4 sm:p-6">
         <form onSubmit={send} className="space-y-4">
           <Alert>{msg.error}</Alert><Alert kind="success">{msg.ok}</Alert>
-          <select value={f.scope} onChange={set('scope')} aria-label="Audience" className="h-11 px-3 border border-line bg-white">
+          <select value={f.scope} onChange={set('scope')} aria-label="Audience" className="h-11 px-3 border border-line bg-white max-w-full">
             <option value="all">All verified users</option><option value="selected">Specific accounts</option>
           </select>
           {f.scope === 'selected' && <textarea required rows={2} value={f.emails} onChange={set('emails')} placeholder="one@example.com, two@example.com" aria-label="Recipients" className={area} />}

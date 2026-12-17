@@ -52,6 +52,7 @@ export function Login() {
 
 export function Register() {
   const f = useForm({ email: '', password: '', confirm: '' })
+  const [agree, setAgree] = useState(false)
   const nav = useNavigate()
   const submit = (e) => {
     e.preventDefault()
@@ -68,7 +69,11 @@ export function Register() {
         <Field label="Email" type="email" required autoComplete="email" value={f.v.email} onChange={f.set('email')} />
         <Field label="Password" type="password" required minLength={8} autoComplete="new-password" hint="At least 8 characters" value={f.v.password} onChange={f.set('password')} />
         <Field label="Confirm password" type="password" required autoComplete="new-password" value={f.v.confirm} onChange={f.set('confirm')} />
-        <div className="flex items-center justify-between pt-2">
+        <label className="flex items-start gap-3 text-sm text-muted">
+          <input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} className="accent-primary mt-1 shrink-0" />
+          <span>I am at least 18 and I accept the <Link to="/terms" target="_blank" className="text-primary hover:underline">Terms and conditions</Link> and the <Link to="/data-usage" target="_blank" className="text-primary hover:underline">Data usage policy</Link>.</span>
+        </label>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <Link to="/login" className="text-sm text-primary hover:underline">Sign in instead</Link>
           <Button loading={f.busy}>Create account</Button>
         </div>

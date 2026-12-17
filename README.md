@@ -52,8 +52,13 @@ Notes
 Enable 2-step verification on the Gmail account, create an **App Password**, and put it in `GMAIL_APP_PASSWORD`.
 
 ## Before going live (not included in this architecture pass)
-Rate limiting on auth endpoints, HTTPS, a database migration tool (Flask-Migrate), a privacy policy / terms, and a review of donation and crypto regulations for your jurisdiction.
+Rate limiting on auth endpoints, HTTPS, a database migration tool (Flask-Migrate), a legal review of the Terms and conditions and Data usage policy pages (they are drafts, see below), and a review of donation and crypto regulations for your jurisdiction.
 
 ## Halting purchases and notifications
 - **Admin → Overview** halts or resumes purchases (`halt_purchases` / `resume_purchases` in `services/sales.py`). Orders created before a halt can still be paid and are fulfilled.
 - **Admin → Notifications** sends in-app notifications to all verified users or specific accounts. The header bell checks every 30 s.
+
+## Public pages
+- `/about` explains the project, `/terms` is the Terms and conditions, `/data-usage` is the Data usage policy. They are linked from the footer and from the sign-up form (the sign-up checkbox is enforced in the browser only; consent is not stored in the database).
+- Text lives in `frontend/src/pages/About.jsx`, `Terms.jsx`, `Privacy.jsx`. Operator name, contact e-mail, governing jurisdiction and the "last updated" date come from `frontend/src/config/organization.js` (`legalName`, `email`, `jurisdiction`, `legalUpdated`).
+- The Terms and Data usage texts are drafts that describe how this code behaves. Have a lawyer review them for your jurisdiction (lottery / gambling law, consumer law, GDPR-style rules) before taking real money, and update them whenever the data you collect or the draw rules change.

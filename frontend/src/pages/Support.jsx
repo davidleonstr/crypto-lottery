@@ -31,7 +31,7 @@ export default function Support({ admin = false }) {
   const close = () => run(async () => { const id = open.issue.id; await api(`${base}/${id}/close`, { method: 'POST' }); await show(id); await load() })
 
   return (
-    <div className={admin ? 'space-y-4' : 'max-w-2xl mx-auto px-4 py-10 space-y-4'}>
+    <div className={admin ? 'space-y-4' : 'max-w-2xl mx-auto px-4 py-6 sm:py-10 space-y-4'}>
       <h1 className="text-2xl">{admin ? 'Issues' : 'Support'}</h1>
       <Alert>{error}</Alert>
       {open && (

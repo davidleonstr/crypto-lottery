@@ -30,10 +30,10 @@ export default function Compose() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl">Send email</h1>
-      <Card className="p-6">
+      <Card className="p-4 sm:p-6">
         <form onSubmit={send} className="space-y-4">
           <Alert>{error}</Alert><Alert kind="success">{ok}</Alert>
-          <fieldset className="flex gap-6 text-sm">
+          <fieldset className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <label className="flex items-center gap-2"><input type="radio" className="accent-primary" checked={scope === 'all'} onChange={() => setScope('all')} />All verified users</label>
             <label className="flex items-center gap-2"><input type="radio" className="accent-primary" checked={scope === 'selected'} onChange={() => setScope('selected')} />Specific accounts</label>
           </fieldset>

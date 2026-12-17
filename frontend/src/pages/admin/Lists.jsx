@@ -4,13 +4,13 @@ import { api, num, usd, when } from '@/api'
 import { Alert, Button, Pager, Status, Table, Td } from '@/components/ui'
 
 const Select = ({ value, onChange, children }) => (
-  <select value={value} onChange={(e) => onChange(e.target.value)} className="h-10 px-3 border border-line bg-white text-sm">{children}</select>
+  <select value={value} onChange={(e) => onChange(e.target.value)} className="h-10 px-3 border border-line bg-white text-sm max-w-full min-w-0">{children}</select>
 )
 const SearchBox = ({ value, onChange }) => (
-  <div className="relative">
+  <div className="relative w-full sm:w-auto">
     <Search size={16} className="absolute left-3 top-3 text-muted" />
     <input value={value} onChange={(e) => onChange(e.target.value)} placeholder="Search by email"
-      className="h-10 pl-9 pr-3 border border-line text-sm w-64 focus:border-primary focus:outline-none" />
+      className="h-10 pl-9 pr-3 border border-line text-sm w-full sm:w-64 focus:border-primary focus:outline-none" />
   </div>
 )
 
@@ -67,7 +67,7 @@ export function OrdersPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <h1 className="text-2xl">Orders <span className="text-muted text-base">({num(data.total)})</span></h1>
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex gap-2 flex-wrap w-full sm:w-auto">
           <Select value={f.status} onChange={set('status')}><option value="">All statuses</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="expired">Expired</option></Select>
           <Select value={f.method} onChange={set('method')}><option value="">All methods</option>{coins.map((c) => <option key={c.id} value={c.id}>{c.name} {c.network !== c.name ? `(${c.symbol}, ${c.network})` : `(${c.symbol})`}</option>)}</Select>
           <SearchBox value={f.search} onChange={set('search')} />

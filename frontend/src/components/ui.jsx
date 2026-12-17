@@ -33,15 +33,15 @@ export function Alert({ kind = 'error', children }) {
     info: ['bg-primary-soft text-primary-dark border-blue-200', Info],
   }[kind]
   const Icon = s[1]
-  return <div role="alert" className={`flex gap-2 items-start border px-3 py-2.5 text-sm ${s[0]}`}><Icon size={18} className="shrink-0 mt-px" /><div>{children}</div></div>
+  return <div role="alert" className={`flex gap-2 items-start border px-3 py-2.5 text-sm ${s[0]}`}><Icon size={18} className="shrink-0 mt-px" /><div className="min-w-0 break-words">{children}</div></div>
 }
 
 export const Card = ({ className = '', children }) => <div className={`bg-white border border-line ${className}`}>{children}</div>
 
 export function AuthShell({ title, subtitle, children }) {
   return (
-    <div className="max-w-md mx-auto px-4 py-12">
-      <Card className="p-8">
+    <div className="max-w-md mx-auto px-4 py-8 sm:py-12">
+      <Card className="p-5 sm:p-8">
         <h1 className="text-2xl mb-1">{title}</h1>
         {subtitle && <p className="text-sm text-muted mb-6">{subtitle}</p>}
         {children}
@@ -52,7 +52,7 @@ export function AuthShell({ title, subtitle, children }) {
 
 export function Table({ head, children, empty }) {
   return (
-    <div className="overflow-x-auto border border-line bg-white">
+    <div className="overflow-x-auto max-w-full border border-line bg-white">
       <table className="w-full text-sm">
         <thead className="bg-surface text-muted text-left">
           <tr>{head.map((h, i) => <th key={i} className="px-4 py-3 font-medium border-b border-line whitespace-nowrap">{h}</th>)}</tr>
@@ -73,7 +73,7 @@ export function Status({ status }) {
 export function Pager({ page, pages, onPage }) {
   if (pages <= 1) return null
   return (
-    <div className="flex items-center justify-end gap-3 mt-3 text-sm text-muted">
+    <div className="flex flex-wrap items-center justify-end gap-3 mt-3 text-sm text-muted">
       <button className="px-3 h-8 border border-line disabled:opacity-40" disabled={page <= 1} onClick={() => onPage(page - 1)}>Previous</button>
       <span>Page {page} of {pages}</span>
       <button className="px-3 h-8 border border-line disabled:opacity-40" disabled={page >= pages} onClick={() => onPage(page + 1)}>Next</button>

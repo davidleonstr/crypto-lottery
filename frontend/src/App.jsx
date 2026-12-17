@@ -9,6 +9,9 @@ import Notifications from './pages/Notifications'
 import Notify from './pages/admin/Notify'
 import Support from './pages/Support'
 import Account from './pages/Account'
+import About from './pages/About'
+import Terms from './pages/Terms'
+import Privacy from './pages/Privacy'
 import AdminLayout from './pages/admin/AdminLayout'
 import Dashboard from './pages/admin/Dashboard'
 import { UsersPage, OrdersPage } from './pages/admin/Lists'
@@ -29,6 +32,9 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
+        <Route path="terms" element={<Terms />} />
+        <Route path="data-usage" element={<Privacy />} />
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
         <Route path="verify" element={<Verify />} />

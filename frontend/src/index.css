@@ -3,7 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-white text-ink font-sans antialiased; }
+  html { -webkit-text-size-adjust: 100%; }
+  /* safety net: a stray wide element must never make the whole page scroll sideways */
+  body { @apply bg-white text-ink font-sans antialiased overflow-x-clip; }
+  img, svg, video { max-width: 100%; }
   h1, h2, h3 { @apply font-normal; }
   :focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
 }

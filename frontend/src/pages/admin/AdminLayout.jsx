@@ -13,11 +13,11 @@ const items = [
 
 export default function AdminLayout() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 grid md:grid-cols-[220px,1fr] gap-8">
-      <nav className="md:sticky md:top-24 self-start bg-white border border-line">
+    <div className="max-w-7xl mx-auto px-4 py-4 md:py-8 grid grid-cols-1 md:grid-cols-[220px,minmax(0,1fr)] gap-4 md:gap-8">
+      <nav className="flex md:block overflow-x-auto md:overflow-visible max-w-full md:sticky md:top-24 self-start bg-white border border-line">
         {items.map(({ to, label, Icon, end }) => (
           <NavLink key={to} to={to} end={end}
-            className={({ isActive }) => `flex items-center gap-3 px-4 h-11 text-sm border-l-4 ${isActive ? 'border-primary bg-primary-soft text-primary font-medium' : 'border-transparent text-ink hover:bg-surface'}`}>
+            className={({ isActive }) => `flex shrink-0 items-center gap-2 md:gap-3 px-4 h-11 text-sm whitespace-nowrap border-b-4 md:border-b-0 md:border-l-4 ${isActive ? 'border-primary bg-primary-soft text-primary font-medium' : 'border-transparent text-ink hover:bg-surface'}`}>
             <Icon size={18} />{label}
           </NavLink>
         ))}
